@@ -11,8 +11,10 @@
 // page's size, 16px on a desktop (13px is the L3's own), his 0.82
 // leading and his tracking, the pane 56 columns and centered, nothing
 // bold); and navy, a dark blue page with the sentences alternating red
-// and yellow, the rest a pale blue-white, in the same font, leading
-// and tracking. both stand on
+// and grey, the loose text (the lines outside the coils: a block's prose
+// past its first sigil line) blue, the sigil lines in ctrl's colors as
+// the frame has them, the rest a pale blue-white, in the same font,
+// leading and tracking. both stand on
 // the frame's dark rules: data-theme is set dark on the page alone (the
 // stored pin is left as it is, so the other pages keep theirs) and
 // data-scheme names the scheme; their rules come last in the head and
@@ -40,10 +42,12 @@ const INK = { s1: '#6796e6', hdr: '#ffddfa', sep: '#ffddfa', shdr: '#ffddfa', gt
   dollar: '#ffd700', at: '#888', slash: '#fff', bang: '#00bfff', topic: '#808080', done: '#777', cp: '#5fd7ff' };
 const CTRL = { bg: '#2d0549', ink: '#ef4811', link: '#d9baff', rule: '#5a2a7a', band: '#241530', sel: '#ff0000', match: '#ffff00', caret: '#ff0000',
   stat: '#ebebeb', pos: '#747478', font: FONT, size: '13px', fit: 'min(1rem, (100vw - 32px) / 36)', lead: '0.82', track: '0.5px', em: '0.04em' };
-// navy: the dark blue page, the sentences red and yellow in turn, the
-// rest a pale blue-white, the blues of ctrl's numbers lifted off the
-// page; ctrl's font, leading and tracking
-const NAVY = { bg: '#0d253b', ink: '#d8e0ff', s0: '#ff0000', s1: '#888888', link: '#8ab4ff', rule: '#3b5fc0', band: '#142a5c', sel: '#703030', match: '#ffffff', caret: '#ffffff',
+// navy: the dark blue page, the sentences red and grey in turn, the loose
+// text blue (set on the pane, so the sigil lines keep the frame's colors
+// and the loop headers are given the ink back), the rest a pale
+// blue-white, the blues of ctrl's numbers lifted off the page; ctrl's
+// font, leading and tracking
+const NAVY = { bg: '#0d253b', ink: '#d8e0ff', s0: '#ff0000', s1: '#888888', loose: '#4f9cff', link: '#8ab4ff', rule: '#3b5fc0', band: '#142a5c', sel: '#703030', match: '#ffffff', caret: '#ffffff',
   pos: '#8a9bc8', d5: '#6f8fff', d6: '#a070ff', font: FONT, size: CTRL.size, fit: CTRL.fit, lead: CTRL.lead, track: CTRL.track, em: CTRL.em };
 
 // a scheme's rules under its attribute, each selector of a list prefixed
@@ -79,6 +83,7 @@ const NAVY_RULES = [
   ['#conscious .l', `min-height: ${NAVY.lead}em;`],
   ['#conscious .g', 'font-size: 1em; line-height: inherit;'],
   ['#conscious .hdr1, #conscious .hdr2, #conscious .hdr3, #conscious .cp', 'font-size: 1em;'],
+  ['#conscious', `color: ${NAVY.loose};`], ['#conscious .loop', `color: ${NAVY.ink};`],
   ['#conscious .s0', `color: ${NAVY.s0};`], ['#conscious .s1', `color: ${NAVY.s1};`],
   ['#conscious .hdr, #conscious .sep, #conscious .shdr', 'color: #fff;'],
   ['#conscious .d5', `color: ${NAVY.d5};`], ['#conscious .d6', `color: ${NAVY.d6};`],
