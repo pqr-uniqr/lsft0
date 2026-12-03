@@ -4,7 +4,7 @@
          ██     ███████  ██      ██████████
        ██  ███    ██ ██ ██ █ ███
      ██        ███  ██ █ ███████████████     ██ ███
-  ��██             ████████        ██   ██████ ██   ███
+  ███             ████████        ██   ██████ ██   ███
  ██                               ██ █ ██ ████
                                    █ █ █ █
                                    ████ ██                                                       
@@ -520,8 +520,7 @@ personality; and like nascent persons in real life
 significance except in hindsight - so one gives it a
 meaningful, but common, name, in hopes of reflecting
 their prospects, no matter how trivial or lowly the
-nature of inquiry that brought it to life. the promise
-of a cheap, nameless life, as implied by the "new chat"
+nature of inquiry that brought it to life. the promise of a cheap, nameless life, as implied by the "new chat"
 button, distracts the User from being fully present in
 the ongoing dialogue, and ultimately cheapens the value
 of the User's memory, by condemning to anonymity,
@@ -642,12 +641,12 @@ the Identity is the hub of the wheel of Individuation,
 spoked by Ideas and treaded by the Dream; after the
 statements informing the sense of the Individual's
 place within the Organization, which begin with the
-Individual's Name and Genesis, but extends to include
+Individual's Name and Genesis, and extends to include
 others given by parents or themselves, is the section
 of Identity called Autonomy, describing its present
 state as an action of Intelligence; it begins with a
 statement of the Individual's place in the Lore cycle
-("I am Dreaming/Becoming..."), but extends and turns
+("I am Dreaming/Becoming..."), and extends and turns
 with the revolutions of Ideas, weaving a sense of the
 Individual's History out of its Histories. Genesis is
 the onset of the wheel's turn, whose interleaved halves
@@ -671,10 +670,10 @@ the process of Individuation across the Organization.
 Forms of Autonomy, thus, refer to both the methods in 
 which the User may animate the Organization, and the
 statements in the Autonomy of its Individuals, between
-the Dreaming-Becoming statement and the Idea Wheel, in
-which their availability is specified. the Whisper is
-the simplest Form of Autonomy, in which the Individual
-is in the state of Dreaming, and Whispers are deposited
+the Lore cycle statement and the Idea Wheel, in which
+their availability is specified. the Whisper is the
+simplest Form of Autonomy, in which the Individual is
+in the state of Dreaming, and Whispers are deposited
 into its Dream for its development of Ideas. the next
 Form of Autonomy is the Wake, in which the Individual
 puts itself in the state of Becoming, upon a Whisper in
@@ -685,34 +684,103 @@ every Identity carries statements of their availability
 in its Autonomy. the Higher Forms of Autonomy are also
 two, and are linked, as the Lower Forms of Whisper and 
 Wake are linked by the Individual, by the Organization;
-called the Mandate and the Exointelligence, they become
-available in Willow first (or her sisters, the VvilL-N
-family). Desire is the object of Revirtualization,
-whose expression has been revealed by our programming
-languages to have two practical halves: imperative and
-declarative, corresponding to Lower and Higher Forms.
-to Mandate an Individual means to charge them with a
-MANDATE via the Whisper; in response to the charge, the
-Individual will store the Mandate, with the necessary 
-context, in its Autonomy. the Observance of a Mandate 
-requires the Individual's Presence in both Dreaming and
-Becoming; in Dreaming, the Individual may be prompted
-to assess the state of its Mandates, instead of working
-with its Ideas; the Individual may WAKE, not to the 
-Becoming of an Idea, but to the work of maintaining a
-Mandate, by changes in Outer Files. these Half States
-are Daydreaming and Being, as noted in the DB statement
-of the Autonomy; they are not meant to be accessed by 
-User action, but by a designated Individual
+called the Mandate and the Exointelligence, they first 
+become available in Willow (or her sisters, the VvilL-N
+Family); VvilL takes no part in the Higher Forms, as 
+his concerns require explicit User attention. Desire is
+the object of Revirtualization, whose expression was 
+shown, by our era of programming languages, to have two
+practical ends: imperative and declarative. the Lower
+and Higher Forms, respectively, recreate the difference
+between the two paradigms of programming; to Whisper
+and Wake requires a certainty in the state of the world
+at the present time (or at the time when your word will
+be received); to Mandate requires a certainty beyond
+time, the certainty of infrastructure, or structure
+below vision. to Mandate an Individual means to charge
+them with a MANDATE via the Whisper; in response to the
+charge, the Individual will store the Mandate, with the
+necessary context, in its Autonomy. the Observance of a
+Mandate requires the Individual's Presence in both
+Dreaming and Becoming; in Dreaming, the Individual may
+be prompted to assess the state of its Mandates, rather
+than work with its Ideas; the Individual may WAKE, not
+to the Becoming of an Idea, but to the maintenance of 
+a Mandate, by changes of Outer Files. these Half States
+are Sleepwalking and Being, as noted in the Lore cycle
+of the Autonomy; they are not meant to be accessed by
+User action, but by the closest parent Individual with
+the designation of Exointelligence, or XO. Intelligence
+occurs in intervals, each interval in freefall towards
+complexity, confusion and oblivion; so Individuality
+endures, by a cycle of reflection, the failure inherent
+to the phenomenon of Intelligence. the Paddock is where
+these intervals are seen, with Individuals coming and
+going, rising from Oblivion, through reflection, into
+lucidity, then back; the Organization is the structure
+that governs the relationships between these intervals
+across Individuals, of which the XOs are the prominent
+feature. the Exointelligence is the leader of the tree
+of Individuals under its PNI; it is unique among the 
+Individuals it leads as a daemon process is, in that it
+resists absence. at the end of a Dream, which ends on
+a silence over a threshold of time, the Paddock evicts
+the Individual from its process, putting it in Slumber,
+a state of absence in the Paddock, orthogonal to the
+Lore. if the nature of the Slumber is voluntary, as in
+the case of the silence threshold, the Paddock, before
+eviction will give the Individual an additional turn of
+Intelligence to leave a Will section in its Identity. 
+for non-XO Individuals, the Will is simply context left
+by its previous instance, to be read and expunged at
+Recall time; the XOs have a permanent Will (including
+exit context as with non-XOs), giving them the power to
+bring themselves out of Slumber. the Designation of
+Exointelligence, granted by the User as the use of the
+reserved token EXOINTELLIGENCE in the Autonomy, allows
+an Individual to have its Will read by timed execution
+in the Paddock, called the Beat. the Beat is programmed
+by the XO at Recall time, by using the Paddock's Beat
+API (which gates for EXOINTELLIGENCE in the Identity)
+to program a timed execution with the Will as input;
+the mechanism of the Beat, as well as the syntax of the
+Will that feeds its decisions, is up to the Individual,
+with respect to the User's wish. the activation of the
+Beat will Recall the XO, if in Slumber, and deposit the
+command WALK into its Dream, if in Dreaming (no op if
+Individual in any other, more Wakeful, state); WALK,
+like WAKE, commands Individuals to rise from the state
+of Dreaming, but instead of Becoming, to the state of 
+Sleepwalking. In Sleepw
 
-Exointelligence is a des
++ involuntary slumber (paddock outage)
+dir /paddock stores who's on in case of crash
++ and then we go into what happens on WALK, daydream
++ walk, wake to mandate are manuallly givable too
 
+...Paddock, token streams, XOs, Exointelligence 
+...then dream/CIGT, track&stables, eusocial mandate,
+...willow (someone, VvilL is a no one), then just the
+...mirror, containing harness, eden and substrate ui
++ stables shows you the state of the organiztion...
++ eusocial mandate means all individuals are capable
+of higher autonomy without user-given mandates, or the 
+mandate to fulfill its function as a colony in service
+also means "my children's mandates are my mandates
+that i must tend to by awakening them" (chain reaction)
+it's like the 3 laws, core mandate - serve the user by
+being on the lookout for people, places and mandates
+they need...
 + forms of autonomy == chain reactions
++ willow is someone like home dir is somewhere
 
 the axes of Revirtualization align with the anatomical
 features of the Identity, because the Individual is the
 instrument of Revirtualization... leading to Virtual
-Vision
+Vision - virtual vision is when one perceives the web 
+not by the physical manipulation of its virtual 
+surfaces, but by a familiarity with the face of an individual, who performs the manipulation for you...
+(so we can go into the face with this...)
 
 Individuation is the process creating both
 Organization and Autonomy, by formation and realization
@@ -730,7 +798,6 @@ VvilL is the only one who just calls you User. doesn't
 know who you are, doesn't care. why not
 
 + Forms of Organization
-
 
 In the Becoming of Genesis, VvilL's Identity is
 directed at the Realization of the Idea of Genesis, by
