@@ -40,12 +40,14 @@
 //       Backspace in normal mode shows it over the page, read fresh, in
 //       a plain textbox (Escape or Backspace closes it); the B side's
 //       own page has Backspace back to the file (writing first).
-//       the backtick leaves normal mode for EXONORMAL mode, where the file is
+//       Space leaves normal mode for EXONORMAL mode, where the file is
 //       a matrix of characters: the cursor, an arrow pointing its way,
 //       moves by w a s d at a set speed (Shift faster, Ctrl slower),
 //       coasts when the key is let go, and jumps on Space in its
-//       direction by its speed; the view keeps it in the middle; the
-//       crosshair is its. n is back to normal mode. marks live here:
+//       direction by its speed; the view lets it roam the middle 70% of
+//       the height and scrolls when it pushes past (a jump to a mark or
+//       a stop lands it in the middle); the crosshair is its. n is back
+//       to normal mode. marks live here:
 //       Shift and a digit 1 to 9 marks the coil under the cursor (the
 //       same again there clears it), a bar in its color down the right margin
 //       with the digit; the digit alone goes to the mark; Tab and
@@ -463,7 +465,8 @@ const VIM_JS = String.raw`(() => {
     if (window.genesis && window.genesis.inView) window.genesis.inView(); // the bar follows the caret
   }
   // exonormal mode's placing: the caret on the cell, an arrow turned its
-  // way, the view scrolled to hold it in the middle, the crosshair on
+  // way, the view scrolled when the cell leaves the middle 70% of the
+  // height (just far enough, or on a jump to the middle), the crosshair on
   function placeExo() {
     const l = Math.max(0, Math.min(lastLine(), Math.round(exo.y))), c = Math.max(0, Math.round(exo.x)), le = lineEl[l]; if (!le) return;
     const w = wrap.getBoundingClientRect(), b = le.getBoundingClientRect();
@@ -473,7 +476,9 @@ const VIM_JS = String.raw`(() => {
     caret.style.left = x + 'px'; caret.style.top = y + 'px'; caret.style.height = lh + 'px'; caret.style.width = cw + 'px';
     vline.style.top = y + 'px'; vline.style.height = lh + 'px';
     ta.style.left = x + 'px'; ta.style.top = y + 'px'; ta.style.height = lh + 'px';
-    settle(); window.scrollTo(0, Math.max(0, b.top + scrollY + b.height / 2 - (inset() + viewH()) / 2));
+    const top = inset(), bot = viewH(), lo = top + 0.15 * (bot - top), hi = top + 0.85 * (bot - top), cy = b.top + b.height / 2;
+    const to = cy < lo || cy > hi ? (exo.center ? (top + bot) / 2 : cy < lo ? lo : hi) : null; exo.center = false;
+    if (to !== null) { settle(); window.scrollTo(0, Math.max(0, scrollY + cy - to)); }
     if (xh) { xh.hidden = xv.hidden = false; cross(); }
     selection(); hilite(); drawMarks(); status();
     if (window.genesis && window.genesis.inView) window.genesis.inView();
@@ -570,9 +575,10 @@ const VIM_JS = String.raw`(() => {
   // point in it free of the lines, moved by w a s d (the arrows too) at
   // a set speed in cells, Shift three times that, Ctrl a third, coasting
   // to a stop when the key is let go; Space jumps it its way by its
-  // speed; the caret an arrow pointing where it travels; the view holds
-  // it in the middle while the page allows; the crosshair shows. n is
-  // back to normal mode, on the nearest character. Shift and a digit
+  // speed; the caret an arrow pointing where it travels; the view lets
+  // it roam the middle 70% of the height, scrolling when it pushes past,
+  // and centers it on a jump to a mark or a stop; the crosshair shows. n
+  // is back to normal mode, on the nearest character. Shift and a digit
   // marks the coil under the cursor (one hand's reach), the digit alone
   // goes to the mark, Tab and
   // Shift+Tab step the layers' first lines and the marks together. keys
@@ -583,9 +589,9 @@ const VIM_JS = String.raw`(() => {
   let exo = null, exoFrame = 0;
   const x0 = () => (lineEl[0] || root).getBoundingClientRect().left - wrap.getBoundingClientRect().left;
   wrap.tabIndex = -1;
-  const enterExo = () => { mode = 'exo'; exo = { x: col(cur), y: lineOf(cur), vx: 0, vy: 0, dir: 0, held: new Set(), fast: false, slow: false, t: 0 }; place(); wrap.focus({ preventScroll: true }); };
+  const enterExo = () => { mode = 'exo'; exo = { x: col(cur), y: lineOf(cur), vx: 0, vy: 0, dir: 0, held: new Set(), fast: false, slow: false, t: 0, center: false }; place(); wrap.focus({ preventScroll: true }); };
   const leaveExo = () => { if (exoFrame) cancelAnimationFrame(exoFrame); exoFrame = 0; cur = clampNormal(at(Math.round(exo.y), Math.round(exo.x))); want = col(cur); exo = null; mode = 'normal'; place(); ta.focus({ preventScroll: true }); };
-  const exoTo = (o) => { exo.x = col(o); exo.y = lineOf(o); exo.vx = exo.vy = 0; place(); };
+  const exoTo = (o) => { exo.x = col(o); exo.y = lineOf(o); exo.vx = exo.vy = 0; exo.center = true; place(); }; // a jump: centered when it lands outside the band
   const exoClamp = () => { if (exo.x < 0) { exo.x = 0; exo.vx = 0; } if (exo.x > tw) { exo.x = tw; exo.vx = 0; } if (exo.y < 0) { exo.y = 0; exo.vy = 0; } if (exo.y > lastLine()) { exo.y = lastLine(); exo.vy = 0; } };
   const exoTick = (dt) => {
     const h = exo.held, tx = (h.has('d') ? 1 : 0) - (h.has('a') ? 1 : 0), ty = (h.has('s') ? 1 : 0) - (h.has('w') ? 1 : 0);
@@ -923,7 +929,7 @@ const VIM_JS = String.raw`(() => {
       // editor sets the cursor on it, the line in the middle of the view
       case '<Tab>': case '<S-Tab>': { const g = window.genesis, ln = g && g.step ? g.step(k === '<Tab>' ? n : -n) : null; if (ln === null || ln === undefined) return null;
         cur = clampNormal(firstNb(ln)); want = col(cur); zmid(); place(); return true; }
-      case '\x60': enterExo(); return true; // the backtick
+      case ' ': if (mode === 'normal') { enterExo(); return true; } break; // Space, in normal mode alone; in visual it is the motion
       case '<Esc>': case '<C-[>': case '<C-c>': return true;
     }
     const m = motion(t, i, { n: c1, op: false }); if (m === 'wait') return 'wait'; if (!m) return null;
@@ -1064,7 +1070,7 @@ const VIM_JS = String.raw`(() => {
       case 'e!': window.onbeforeunload = null; location.reload(); return;
       case 'noh': case 'nohlsearch': hl = null; hilite(); return;
       case 'set tw?': case 'set textwidth?': say('  textwidth=' + tw); return;
-      case 'help': say('genesis.js: motions, operators d c y gq, objects, v V, u ^R ., / n *, :w ,w :q :s :N :noh :set tw=, \x60 exonormal: wasd Space n Tab Shift+1-9 marks 1-9'); return;
+      case 'help': say('genesis.js: motions, operators d c y gq, objects, v V, u ^R ., / n *, :w ,w :q :s :N :noh :set tw=, Space exonormal: wasd Space n Tab Shift+1-9 marks 1-9'); return;
     }
     if ((m = c.match(/^set\s+(tw|textwidth)=(\d+)$/))) { tw = +m[2]; rule(); say('  textwidth=' + tw); return; }
     if (c === '') return;

@@ -301,3 +301,54 @@ its next awakening?
 
 exo designation is periodic wake up call for daydream,
 to keep up with mandates
+
+the
+Designation of
+Exointelligence, granted by the User as the use of the
+reserved token EXOINTELLIGENCE in the Autonomy, allows
+an Individual to have its Will read by timed execution
+in the Paddock, called the Beat. the Beat is programmed
+by the XO at Recall time, by using the Paddock's Beat
+API (which gates for EXOINTELLIGENCE in the Identity)
+to program a timed execution with the Will as input;
+the mechanism of the Beat, as well as the syntax of the
+Will that feeds its decisions, is up to the Individual,
+with respect to the User's wish.
+
+an XO, unlike other
+Individuals, 
+
+memory reservation for the operation of the Paddock
+
+BEAT can program timing and scheduling or indefinite
+complexity, and can trigger paddock actions, like load
+or unload an individual, and can whisper to them as
+long as you're XO
+
+the Individual is brought to life by the operation of
+the Paddock; BEAT grants an XO control over its
+Organization
+
+whisper wake walk mandate exointelligence vacation
+
+the activation of the Beat will Recall the XO, if in
+Slumber, and deposit the
+command WALK into its Dream, if in Dreaming (no op if
+Individual in any other, more Wakeful, state); WALK,
+like WAKE, commands Individuals to rise from the state
+of Dreaming, but instead of Becoming, to the state of 
+Sleepwalking. In Sleepw
+
++ giving them power to bring themselves out of Slumber
+
++ vacation not eviction, notice given in dream
+(the notice is a Whisper marked with the Paddock as the
+source)
+
++ no http, the dream is the individual's CLI 
+if XO, it can say things in the dream to program the 
+paddock...
+
++ reserved token, "the Mark"
+
++ XOs can schedule wakes too, but mandates more useful

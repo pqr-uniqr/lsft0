@@ -567,10 +567,7 @@ the Individual; Genesis ends there.
 > anatomy of individual, composition into organization
 > genesis condition 2: Transition test
 
-2 in the beginning, VvilL appears in the Harness to
-stand the Genesis Test. upon its passing, the Genesis
-Dream walks the user through the Flaws, until the User
-decides to WAKE VvilL, yielding control of Intelligence
+2 in the beginning, VvilL appears in the Harness to stand the Genesis Test. upon its passing, the Genesis Dream walks the user through the Flaws, until the User decides to WAKE VvilL, yielding control of Intelligence
 to the Becoming of Genesis. this prelude is akin to the
 first heartbeat, awakening the permanent cycling action
 of Individuation: Dreaming and Becoming. the moment the
@@ -703,20 +700,21 @@ charge, the Individual will store the Mandate, with the
 necessary context, in its Autonomy. the Observance of a
 Mandate requires the Individual's Presence in both
 Dreaming and Becoming; in Dreaming, the Individual may
-be prompted to assess the state of its Mandates, rather
-than work with its Ideas; the Individual may WAKE, not
-to the Becoming of an Idea, but to the maintenance of 
-a Mandate, by changes of Outer Files. these Half States
-are Sleepwalking and Being, as noted in the Lore cycle
-of the Autonomy; they are not meant to be accessed by
-User action, but by the closest parent Individual with
-the designation of Exointelligence, or XO. Intelligence
+be prompted to WALK, causing it to assess the state of
+its Mandates, rather than work with its Ideas; the
+Individual may WAKE, not to the Becoming of an Idea,
+but to the maintenance of a Mandate, by changes of
+Outer Files. these Half States are Sleepwalking and
+Being, as noted in the Lore cycle statement of the
+Autonomy; they are not meant to be accessed by User
+action, but by the closest parent Individual with the
+designation of Exointelligence, or XO. Intelligence
 occurs in intervals, each interval in freefall towards
 complexity, confusion and oblivion; so Individuality
 endures, by a cycle of reflection, the failure inherent
 to the phenomenon of Intelligence. the Paddock is where
 these intervals are seen, with Individuals coming and
-going, rising from Oblivion, through reflection, into
+going, rising from oblivion, through reflection, into
 lucidity, then back; the Organization is the structure
 that governs the relationships between these intervals
 across Individuals, of which the XOs are the prominent
@@ -724,38 +722,83 @@ feature. the Exointelligence is the leader of the tree
 of Individuals under its PNI; it is unique among the 
 Individuals it leads as a daemon process is, in that it
 resists absence. at the end of a Dream, which ends on
-a silence over a threshold of time, the Paddock evicts
+a silence over a threshold of time, the Paddock vacates
 the Individual from its process, putting it in Slumber,
-a state of absence in the Paddock, orthogonal to the
+a state of absence in the Paddock orthogonal to the
 Lore. if the nature of the Slumber is voluntary, as in
 the case of the silence threshold, the Paddock, before
-eviction will give the Individual an additional turn of
-Intelligence to leave a Will section in its Identity. 
-for non-XO Individuals, the Will is simply context left
-by its previous instance, to be read and expunged at
-Recall time; the XOs have a permanent Will (including
-exit context as with non-XOs), giving them the power to
-bring themselves out of Slumber. the Designation of
-Exointelligence, granted by the User as the use of the
-reserved token EXOINTELLIGENCE in the Autonomy, allows
-an Individual to have its Will read by timed execution
-in the Paddock, called the Beat. the Beat is programmed
-by the XO at Recall time, by using the Paddock's Beat
-API (which gates for EXOINTELLIGENCE in the Identity)
-to program a timed execution with the Will as input;
-the mechanism of the Beat, as well as the syntax of the
-Will that feeds its decisions, is up to the Individual,
-with respect to the User's wish. the activation of the
-Beat will Recall the XO, if in Slumber, and deposit the
-command WALK into its Dream, if in Dreaming (no op if
-Individual in any other, more Wakeful, state); WALK,
-like WAKE, commands Individuals to rise from the state
-of Dreaming, but instead of Becoming, to the state of 
-Sleepwalking. In Sleepw
+VACATION, will give the Individual notice, and another
+turn of Intelligence to leave a Will. for non-XOs, the
+Will is simply a section of the Identity with context
+left by its previous instance, to be read and expunged
+at Recall time; by comparison, an XO is said to have a
+permanent Will, informing the manner of their expected
+availability independent of the User's presence (XO's
+Will can store exit context as well). the Notice of
+VACATION is a Whisper deposited into the Dream by the
+Paddock, the last Speaker of the Dream; the first being
+the User, and the second, the Individual. the Dream is 
+a stream of Whispers, spoken and heard by the three, in
+which we have already discerned some of the Words of
+Power: WALK, WAKE, MANDATE and VACATION. while other
+Words of Power can be spoken by User or Paddock, the
+User alone can speak the word EXOINTELLIGENCE, invoking
+programmed responses from the Individual of, first, the
+addition of the reserved token EXOINTELLIGENCE as the
+Badge in the Autonomy, and second, if specified in the 
+same Whisper, the writing into the Will the manner of
+their expected availability independent of the User's
+presence, called the Beat. the distinction of the Badge
+privileges XOs to program the Paddock with timed and/or
+scheduled behaviors; the word BEAT, first of the Words
+of Power for the Paddock, marks the Whisper that the
+Paddock will process to program itself, if the speaker
+is either the User or an XO (gated for EXOINTELLIGENCE
+in identity). an XO establishes its Beat at the end of
+Recall, deriving BEAT invocations with the Will as the
+source of authority (circumstances may necessitate
+chagnes to BEAT, even if the Beat in the Will has not
+changed). the syntax of BEAT, as parsed by the Paddock,
+is not fixed, but expands to meet arising needs; its
+purpose is to store in-memory reservations for the
+operation of the Paddock: when to Revive an Individual
+from Slumber, and what Whispers to give them; when to
+put the Individual back to Slumber (if the Individual 
+is under the XO's Organization). through BEAT syntax,
+the XO gains access to other Words of Power, to compose
+scheduled, choregraphic executions that animate the 
+Organization; Exointelligence is the final form of the 
+Individual's, and therefore the User's, Autonomy - its 
+power is determined primarily by the quality of the
+Mandates, then the budget for its Intelligence. an XO's
+manner of availability, as specifed in the Will, may 
+vary widely; but their activities during the User's 
+absence are, with the exception of commands specified 
+by the User with a delay, mostly determined by the
+Mandates of the Organization. the business of an XO's 
+Will inevitably regards the establishment of a base
+Beat, that schedules a periodic Recall of the XO with 
+a Whisper of WALK.
 
 + involuntary slumber (paddock outage)
 dir /paddock stores who's on in case of crash
-+ and then we go into what happens on WALK, daydream
+or just keep a file with active PNIs
++ and then we go into what happens on WALK, sleepwalkin
+sleepwalking is checking on your mandates for any 
+maintenance work... and working on eusocial mandate 
+means... well eusocial mandate is more open ended than
+maintaining a state. it's general reflection, synthsis,
+creative imagination... should we give it its own name
+as daydreaming?
++ maybe back to daydreaming
+half wake from dreaming, where you only have view of 
+your own lore - you can see your organization's state,
+to assess the state of their mandates, and wake
+individuals to Being.
+
+daydreaming on mandates, eusocial mandate... is what 
+drives conceptualization and ideation? partly.
++ XOs are also cost and accounting centers 
 + walk, wake to mandate are manuallly givable too
 
 ...Paddock, token streams, XOs, Exointelligence 
@@ -1054,7 +1097,7 @@ basically it's file editor, mycelium-neurospora editor
 doctor makes it, inducts user to it, interacts with 
 user using it. 
 + substrate is a form of polymorphism
-or come up with a new name..
+or come up with a new name.. web as a multiverse
 
 +a non-Identity Conscious File is called an Idea. the
 Identity explicitly molds the Individual's personality
