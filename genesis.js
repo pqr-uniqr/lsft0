@@ -46,7 +46,9 @@
 //       coasts when the key is let go, and jumps on Space in its
 //       direction by its speed; the view lets it roam the middle 70% of
 //       the height and scrolls when it pushes past (a jump to a mark or
-//       a stop lands it in the middle); the crosshair is its. n is back
+//       a stop lands it in the middle); j and k scroll the page itself
+//       at a speed (Shift faster, Ctrl slower), coasting too, the cursor
+//       carried on the middle line; the crosshair is its. n is back
 //       to normal mode. marks live here:
 //       Shift and a digit 1 to 9 marks the coil under the cursor (the
 //       same again there clears it), a bar in its color down the right margin
@@ -577,7 +579,10 @@ const VIM_JS = String.raw`(() => {
   // to a stop when the key is let go; Space jumps it its way by its
   // speed; the caret an arrow pointing where it travels; the view lets
   // it roam the middle 70% of the height, scrolling when it pushes past,
-  // and centers it on a jump to a mark or a stop; the crosshair shows. n
+  // and centers it on a jump to a mark or a stop; j and k scroll the page
+  // itself, down and up, at a speed in lines (Shift three times, Ctrl a
+  // third), coasting likewise, the cursor carried on the middle line; the
+  // crosshair shows. n
   // is back to normal mode, on the nearest character. Shift and a digit
   // marks the coil under the cursor (one hand's reach), the digit alone
   // goes to the mark, Tab and
@@ -586,12 +591,15 @@ const VIM_JS = String.raw`(() => {
   // below the parser, and holds it on the page's wrap, not the textbox:
   // a key held in a textbox brings up the Mac's accent menu
   const SPEED = 12, FAST = 36, SLOW = 4, DRAG = 6, CATCH = 12; // cells a second; the decay and the catch-up, a second's rates
+  const SCROLL = 30, SCROLL_FAST = 90, SCROLL_SLOW = 10; // lines a second, j and k's scroll
   let exo = null, exoFrame = 0;
   const x0 = () => (lineEl[0] || root).getBoundingClientRect().left - wrap.getBoundingClientRect().left;
   wrap.tabIndex = -1;
-  const enterExo = () => { mode = 'exo'; exo = { x: col(cur), y: lineOf(cur), vx: 0, vy: 0, dir: 0, held: new Set(), fast: false, slow: false, t: 0, center: false }; place(); wrap.focus({ preventScroll: true }); };
+  const enterExo = () => { mode = 'exo'; exo = { x: col(cur), y: lineOf(cur), vx: 0, vy: 0, dir: 0, held: new Set(), fast: false, slow: false, t: 0, center: false, sv: 0 }; place(); wrap.focus({ preventScroll: true }); };
   const leaveExo = () => { if (exoFrame) cancelAnimationFrame(exoFrame); exoFrame = 0; cur = clampNormal(at(Math.round(exo.y), Math.round(exo.x))); want = col(cur); exo = null; mode = 'normal'; place(); ta.focus({ preventScroll: true }); };
   const exoTo = (o) => { exo.x = col(o); exo.y = lineOf(o); exo.vx = exo.vy = 0; exo.center = true; place(); }; // a jump: centered when it lands outside the band
+  const lineAtMid = () => { const mid = (inset() + viewH()) / 2; let lo = 0, hi = lastLine(); while (lo < hi) { const m = (lo + hi + 1) >> 1; if (lineEl[m].getBoundingClientRect().top <= mid) lo = m; else hi = m - 1; } return lo; }; // the line across the middle of the view
+  const exoScroll = (dy) => { const was = scrollY, to = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, was + dy)); window.scrollTo(0, to); exo.y = lineAtMid(); exo.vy = 0; return to !== was; }; // the page by dy, the cursor carried to the middle line; false at the page's end
   const exoClamp = () => { if (exo.x < 0) { exo.x = 0; exo.vx = 0; } if (exo.x > tw) { exo.x = tw; exo.vx = 0; } if (exo.y < 0) { exo.y = 0; exo.vy = 0; } if (exo.y > lastLine()) { exo.y = lastLine(); exo.vy = 0; } };
   const exoTick = (dt) => {
     const h = exo.held, tx = (h.has('d') ? 1 : 0) - (h.has('a') ? 1 : 0), ty = (h.has('s') ? 1 : 0) - (h.has('w') ? 1 : 0);
@@ -599,9 +607,13 @@ const VIM_JS = String.raw`(() => {
     else { const k = Math.exp(-DRAG * dt); exo.vx *= k; exo.vy *= k; if (Math.hypot(exo.vx * cw, exo.vy * lh) < 0.5 * cw) exo.vx = exo.vy = 0; }
     if (exo.vx || exo.vy) exo.dir = Math.atan2(exo.vy * lh, exo.vx * cw);
     exo.x += exo.vx * dt; exo.y += exo.vy * dt; exoClamp();
-    if (exo.vx || exo.vy || tx || ty) place();
+    const tj = (h.has('j') ? 1 : 0) - (h.has('k') ? 1 : 0); // the page's own scroll, j down and k up, the same catch-up and coasting
+    if (tj) { const sp = exo.fast ? SCROLL_FAST : exo.slow ? SCROLL_SLOW : SCROLL, k = 1 - Math.exp(-CATCH * dt); exo.sv += (tj * sp - exo.sv) * k; }
+    else { exo.sv *= Math.exp(-DRAG * dt); if (Math.abs(exo.sv) < 0.5) exo.sv = 0; }
+    if (exo.sv) { const down = exo.sv > 0; if (!exoScroll(exo.sv * lh * dt)) exo.sv = 0; if (!exo.vx && !exo.vy) exo.dir = down ? Math.PI / 2 : -Math.PI / 2; }
+    if (exo.vx || exo.vy || tx || ty || exo.sv || tj) place();
   };
-  const exoMoving = () => !!exo && !!(exo.held.size || exo.vx || exo.vy);
+  const exoMoving = () => !!exo && !!(exo.held.size || exo.vx || exo.vy || exo.sv);
   const exoLoop = (t) => { if (mode !== 'exo') { exoFrame = 0; return; } const dt = Math.min(0.05, Math.max(0, (t - exo.t) / 1000)); exo.t = t; exoTick(dt); exoFrame = exoMoving() ? requestAnimationFrame(exoLoop) : 0; };
   const exoRun = () => { if (!exoFrame) { exo.t = performance.now(); exoFrame = requestAnimationFrame(exoLoop); } };
   const EXO_KEYS = { w: 'w', a: 'a', s: 's', d: 'd', ArrowUp: 'w', ArrowLeft: 'a', ArrowDown: 's', ArrowRight: 'd' }, NUDGE = { w: [0, -1], a: [-1, 0], s: [0, 1], d: [1, 0] };
@@ -619,6 +631,10 @@ const VIM_JS = String.raw`(() => {
     if (d) { e.preventDefault(); if (e.repeat) return;
       if (!exo.held.has(d)) { exo.held.add(d); const n = NUDGE[d]; exo.x = Math.round(exo.x) + n[0]; exo.y = Math.round(exo.y) + n[1]; exoClamp(); exo.dir = Math.atan2(n[1] * lh, n[0] * cw); place(); }
       exoRun(); return; }
+    const sj = k === 'j' || k === 'J' ? 'j' : k === 'k' || k === 'K' ? 'k' : null; // j and k scroll the page, a tap one line, the cursor carried to the middle line
+    if (sj) { e.preventDefault(); if (e.repeat) return;
+      if (!exo.held.has(sj)) { exo.held.add(sj); if (!exo.sv) { exoScroll((sj === 'j' ? 1 : -1) * lh); exo.dir = sj === 'j' ? Math.PI / 2 : -Math.PI / 2; place(); } }
+      exoRun(); return; }
     if (k === ' ') { e.preventDefault(); if (e.repeat) return; const sp = Math.hypot(exo.vx * cw, exo.vy * lh) / cw, n = Math.max(3, Math.round(sp * 0.5));
       exo.x = Math.round(exo.x + Math.cos(exo.dir) * n); exo.y = Math.round(exo.y + Math.sin(exo.dir) * n * cw / lh); exoClamp(); place(); return; }
     if (k === 'n' || k === 'N') { e.preventDefault(); leaveExo(); return; }
@@ -630,7 +646,7 @@ const VIM_JS = String.raw`(() => {
     if (k === 'Shift' || k === 'Control') { status(); return; }
     if (k.length === 1) e.preventDefault();
   };
-  const exoUp = (e) => { if (!exo) return; exo.fast = e.shiftKey; exo.slow = e.ctrlKey; const k = e.key, d = EXO_KEYS[k.length === 1 ? k.toLowerCase() : k]; if (d) exo.held.delete(d); };
+  const exoUp = (e) => { if (!exo) return; exo.fast = e.shiftKey; exo.slow = e.ctrlKey; const k = e.key, d = EXO_KEYS[k.length === 1 ? k.toLowerCase() : k]; if (d) exo.held.delete(d); if (k === 'j' || k === 'J') exo.held.delete('j'); if (k === 'k' || k === 'K') exo.held.delete('k'); };
   const exoDrop = () => { if (exo) exo.held.clear(); };
 
   // ---- motions: each takes the count and the cursor, says where to go and
@@ -1070,7 +1086,7 @@ const VIM_JS = String.raw`(() => {
       case 'e!': window.onbeforeunload = null; location.reload(); return;
       case 'noh': case 'nohlsearch': hl = null; hilite(); return;
       case 'set tw?': case 'set textwidth?': say('  textwidth=' + tw); return;
-      case 'help': say('genesis.js: motions, operators d c y gq, objects, v V, u ^R ., / n *, :w ,w :q :s :N :noh :set tw=, Space exonormal: wasd Space n Tab Shift+1-9 marks 1-9'); return;
+      case 'help': say('genesis.js: motions, operators d c y gq, objects, v V, u ^R ., / n *, :w ,w :q :s :N :noh :set tw=, Space exonormal: wasd jk Space n Tab Shift+1-9 marks 1-9'); return;
     }
     if ((m = c.match(/^set\s+(tw|textwidth)=(\d+)$/))) { tw = +m[2]; rule(); say('  textwidth=' + tw); return; }
     if (c === '') return;
