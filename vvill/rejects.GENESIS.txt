@@ -352,3 +352,16 @@ paddock...
 + reserved token, "the Mark"
 
 + XOs can schedule wakes too, but mandates more useful
+
+which is wired to Re and Whispering, 
+
+if VACATE is spoken by the Paddock 
+and heard by the Individual, RECALL is a Whisper spoken
+by the Individual, specifying the PNI of the Individual
+being Recalled, along with the Payload Whisper, to be 
+parsed and acted on by the Paddock. 
+
+with designation as
+an XO. 
+
+the beginning of the Paddock server's life; 

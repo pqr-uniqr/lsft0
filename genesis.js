@@ -48,7 +48,8 @@
 //       the height and scrolls when it pushes past (a jump to a mark or
 //       a stop lands it in the middle); j and k scroll the page itself
 //       at a speed (Shift faster, Ctrl slower), coasting too, the cursor
-//       carried on the middle line; the crosshair is its. n is back
+//       carried to the middle of the view, line and column; the crosshair
+//       is its. n is back
 //       to normal mode. marks live here:
 //       Shift and a digit 1 to 9 marks the coil under the cursor (the
 //       same again there clears it), a bar in its color down the right margin
@@ -581,8 +582,8 @@ const VIM_JS = String.raw`(() => {
   // it roam the middle 70% of the height, scrolling when it pushes past,
   // and centers it on a jump to a mark or a stop; j and k scroll the page
   // itself, down and up, at a speed in lines (Shift three times, Ctrl a
-  // third), coasting likewise, the cursor carried on the middle line; the
-  // crosshair shows. n
+  // third), coasting likewise, the cursor carried to the middle of the
+  // view, the middle line and the middle column; the crosshair shows. n
   // is back to normal mode, on the nearest character. Shift and a digit
   // marks the coil under the cursor (one hand's reach), the digit alone
   // goes to the mark, Tab and
@@ -599,7 +600,7 @@ const VIM_JS = String.raw`(() => {
   const leaveExo = () => { if (exoFrame) cancelAnimationFrame(exoFrame); exoFrame = 0; cur = clampNormal(at(Math.round(exo.y), Math.round(exo.x))); want = col(cur); exo = null; mode = 'normal'; place(); ta.focus({ preventScroll: true }); };
   const exoTo = (o) => { exo.x = col(o); exo.y = lineOf(o); exo.vx = exo.vy = 0; exo.center = true; place(); }; // a jump: centered when it lands outside the band
   const lineAtMid = () => { const mid = (inset() + viewH()) / 2; let lo = 0, hi = lastLine(); while (lo < hi) { const m = (lo + hi + 1) >> 1; if (lineEl[m].getBoundingClientRect().top <= mid) lo = m; else hi = m - 1; } return lo; }; // the line across the middle of the view
-  const exoScroll = (dy) => { const was = scrollY, to = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, was + dy)); window.scrollTo(0, to); exo.y = lineAtMid(); exo.vy = 0; return to !== was; }; // the page by dy, the cursor carried to the middle line; false at the page's end
+  const exoScroll = (dy) => { const was = scrollY, to = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, was + dy)); window.scrollTo(0, to); exo.y = lineAtMid(); exo.x = Math.round(tw / 2); exo.vx = exo.vy = 0; return to !== was; }; // the page by dy, the cursor carried to the middle line and the middle column; false at the page's end
   const exoClamp = () => { if (exo.x < 0) { exo.x = 0; exo.vx = 0; } if (exo.x > tw) { exo.x = tw; exo.vx = 0; } if (exo.y < 0) { exo.y = 0; exo.vy = 0; } if (exo.y > lastLine()) { exo.y = lastLine(); exo.vy = 0; } };
   const exoTick = (dt) => {
     const h = exo.held, tx = (h.has('d') ? 1 : 0) - (h.has('a') ? 1 : 0), ty = (h.has('s') ? 1 : 0) - (h.has('w') ? 1 : 0);
@@ -607,7 +608,7 @@ const VIM_JS = String.raw`(() => {
     else { const k = Math.exp(-DRAG * dt); exo.vx *= k; exo.vy *= k; if (Math.hypot(exo.vx * cw, exo.vy * lh) < 0.5 * cw) exo.vx = exo.vy = 0; }
     if (exo.vx || exo.vy) exo.dir = Math.atan2(exo.vy * lh, exo.vx * cw);
     exo.x += exo.vx * dt; exo.y += exo.vy * dt; exoClamp();
-    const tj = (h.has('j') ? 1 : 0) - (h.has('k') ? 1 : 0); // the page's own scroll, j down and k up, the same catch-up and coasting
+    const tj = (h.has('j') ? 1 : 0) - (h.has('k') ? 1 : 0); // the page's own scroll, j down and k up, the same catch-up and coasting, the cursor centered meanwhile
     if (tj) { const sp = exo.fast ? SCROLL_FAST : exo.slow ? SCROLL_SLOW : SCROLL, k = 1 - Math.exp(-CATCH * dt); exo.sv += (tj * sp - exo.sv) * k; }
     else { exo.sv *= Math.exp(-DRAG * dt); if (Math.abs(exo.sv) < 0.5) exo.sv = 0; }
     if (exo.sv) { const down = exo.sv > 0; if (!exoScroll(exo.sv * lh * dt)) exo.sv = 0; if (!exo.vx && !exo.vy) exo.dir = down ? Math.PI / 2 : -Math.PI / 2; }
@@ -631,7 +632,7 @@ const VIM_JS = String.raw`(() => {
     if (d) { e.preventDefault(); if (e.repeat) return;
       if (!exo.held.has(d)) { exo.held.add(d); const n = NUDGE[d]; exo.x = Math.round(exo.x) + n[0]; exo.y = Math.round(exo.y) + n[1]; exoClamp(); exo.dir = Math.atan2(n[1] * lh, n[0] * cw); place(); }
       exoRun(); return; }
-    const sj = k === 'j' || k === 'J' ? 'j' : k === 'k' || k === 'K' ? 'k' : null; // j and k scroll the page, a tap one line, the cursor carried to the middle line
+    const sj = k === 'j' || k === 'J' ? 'j' : k === 'k' || k === 'K' ? 'k' : null; // j and k scroll the page, a tap one line, the cursor carried to the middle of the view
     if (sj) { e.preventDefault(); if (e.repeat) return;
       if (!exo.held.has(sj)) { exo.held.add(sj); if (!exo.sv) { exoScroll((sj === 'j' ? 1 : -1) * lh); exo.dir = sj === 'j' ? Math.PI / 2 : -Math.PI / 2; place(); } }
       exoRun(); return; }
