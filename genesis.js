@@ -591,7 +591,7 @@ const VIM_JS = String.raw`(() => {
   // are held and let go here, so the mode reads the keyboard itself,
   // below the parser, and holds it on the page's wrap, not the textbox:
   // a key held in a textbox brings up the Mac's accent menu
-  const SPEED = 12, FAST = 36, SLOW = 4, DRAG = 6, CATCH = 12; // cells a second; the decay and the catch-up, a second's rates
+  const SPEED = 24, FAST = 72, SLOW = 8, DRAG = 8, CATCH = 16; // cells a second, a danceable pace; the coast's decay and the catch-up, a second's rates
   const SCROLL = 30, SCROLL_FAST = 90, SCROLL_SLOW = 10; // lines a second, j and k's scroll
   let exo = null, exoFrame = 0;
   const x0 = () => (lineEl[0] || root).getBoundingClientRect().left - wrap.getBoundingClientRect().left;
