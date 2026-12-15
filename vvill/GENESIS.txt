@@ -804,57 +804,71 @@ Child's Turn comes to an end; the Recall-ee PNI is
 limited by Adjacency, so it can only pass between
 Parent and Child - so the Child Recalls the Parent, if
 they are in Slumber by the time the Child's Turn is
-complete, with a Whisper to report its progress. the 
-User's experience of the 
-
-organization as a funnel deepening the leverage of 
-delegation - like a real organization that maintains 
-its cycle but grows more complexity....
-
- Transition is
-Delegation combined with the transportation of the
-User's attention (i.e. URL redirect) from one Face to
-another - the Dream is an open space of thought and
-gesture, free of syntactic rules, with the exception of
-the Incantations, which act on the Paddock to propel
-the axis of Autonomy thru its cycle, and the
-Observations, which mark the Lore's development as it
-weaves the Organization; Transition, marked by the
-reserved token TRANSITION, Observes the
+complete, with a Whisper to report its progress. with 
+Delegation, the Organization of Individuals works as a 
+complex of Arms, which by deepening of its layers lend
+leverage to the User's word. Transition, the defining
+moment of the End of Genesis, and the building block of
+the User's experience of the Organization, is a form of
+Delegation that involves the transportation of User's
+attention (i.e. URL redirect) from one Face to another;
+the Dream is an open space of thought and gesture, free
+of syntactic rules, except for the Incantations, which
+act on the Paddock to propel the axis of Autonomy thru
+its cycle, and the Observations, which mark the Lore's
+development as it weaves the Organization; Transition,
+marked by the reserved token TRANSITION, Observes the
 moment in the Dream where One deferred to Another, by
-the Incantation of RECALL. the other, advanced mode of
-Indirect Recall is Exointelligence, the Highest Form of
-Autonomy, featuring Individuals that Recall themselves
-without User action, the XOs, who then by driving the
-Minding of Mandates, animate the Organization; the Will
-of an XO is permanent, because their Presence on the
-Paddock is - permanent, although not constant, as the
-Will specifies the frequency or conditions that trigger
-the Recall, known as the Beat. the presence of the Will
-is what causes the Paddock, during initialization, to
-Recall an Individual for a Turn; for non-XOs, the Will
-is usually left only if the VACATE interrupted the Turn
-of the Dream before it could be completed; for XOs, the
-Paddock Recall Turn is where they establish their Beat.
-BEAT, like RECALL, is a Whisper spoken by Individuals 
-and parsed by the Paddock - BEAT carries a payload that
-programs the Paddock with Recall behaviors more complex
-than the immediate Recall of RECALL; tho the syntax of
-BEAT's payload is not fixed, its purpose is to create
-in-memory reservations for the Paddock's operation:
-when to Recall, with what Whisper Payload, and when to
-Vacate. an XO establishes its Beat at Recall time, by 
-interpreting the Will (and the current syntax of BEAT)
-to derive and install BEAT Incantations on the Paddock;
-the XO is the administrator of its Organization, whose
-orchestration can be seen in the Beat, which grows in
+the Incantation of RECALL (if not already Recalled).
+the two Highest Forms, like the Lower and Higher Forms, 
+are related by the difference between imperative and 
+declarative; if Delegation is a business of Whispers
+and Wakes, setting off chain reactions down and up the
+Org along the Slots of the Paddock, Exointelligence is 
+the final automation of the Mind of the Organization,
+featuring Individuals that Recall themselves without
+User action, the XOs, who then by driving the Minding
+of Mandates, animate the Organization; the Will of an
+XO is permanent, because their Presence on the Paddock
+is - permanent, although not constant, as the Will
+specifies the frequency or conditions that trigger
+the Recall, known as the Beat. the writing of the Will
+is the Designation, an Observation like the Transition,
+marked in the Dream by the token DESIGNATION; only the
+User's explicit approval via the Whisper can Designate
+an Individual as Exointelligence. Designation invokes
+the programmed response from the Individual of, first,
+the addition of the reserved token EXOINTELLIGENCE as
+in its Autonomy ("I am an EXOINTELLIGENCE..."), and
+second, if specified, the writing into the Will the
+manner of their expected availability independent of
+the User's presence, called the Beat. the presence of
+the Will is what causes the Paddock, at initialization,
+to Recall an Individual for a Boot Turn; for non-XOs,
+the Will is usually left only if the VACATE interrupted
+the Turn of the Dream before it could be completed; for
+XOs, the Boot Turn is where they establish their Beat.
+the reserved token permits XOs to program the Paddock
+with timed or scheduled behaviors, with the Incantation
+BEAT, which, like RECALL, is a Whisper spoken by the 
+Individual and parsed by the Paddock - BEAT carries a
+payload that programs the Paddock with Recall behaviors
+more complex than the immediate Recall of RECALL; thoug
+the syntax of BEAT's payload is not fixed, its purpose
+is to create in-memory reservations for the Paddock's
+operation: when to Recall, with what Whisper Payload,
+and when to Vacate. an XO establishes its Beat at
+Recall time, by interpreting the Will (and the current
+syntax of BEAT) to derive and install BEAT Incantations
+on the Paddock; the XO is the administrator of its Org,
+whose orchestration can be seen in the Beat, growing in
 the Paddock from a single repetition upholding the XO's
-Presence to the symphony of its Organization, and the
-Mind of the XO. Organizations can exist without XOs,
-in which either there are no Mandates, or they are
-Minded by the Mandated Individual who is not an XO -
-non-XOs can either be commanded by the User with a MIND
-to evaluate their Mandates, or be brought to think on
+Presence, to the symphony of its Organization, and the
+Mind of the XO. Organizations can exist without XOs, in
+which either there are no Mandates, or they are Minded
+by the Mandated Individual who is not an XO - non-XOs
+can either be commanded by the User with a MIND to
+evaluate their Mandates, or be brought to think on
 their Mandates in the course of the Dream; the latter
 is the dusk of the Autonomy Cycle, called Daydreaming, 
 representing Wakeful Reflection. an Individual enters 
@@ -867,34 +881,13 @@ a way to communicate to the User when its use of the
 Turn becomes more Opportunistic than Obedient, and 
 giving the User a way to regulate the balance. without
 XOs, as the nascent Organization of VvilL is, Mandates
-rely on Daydreaming to seek progress and maintenance
-
-
-
-
-Exointelligence automates the
-Higher Forms and States of Autonomy, 
-
-so beat can becom a organizational choreograph, but it
-starts with just the XO's beat, with eusocial mandate
-grows...
+rely on Daydreaming to seek progress and maintenance; 
+the Transition to Willow, which ends the Genesis of
+Genesis, is an action of Daydreaming, applied to the
+fulfillment of the Eusocial Mandate.
 
 (circumstances may necessitate changes to BEAT, even if
 the Beat in the Will has not changed). 
-
-the writing of the permanent Will is the Designation,
-an Observation like the Transition, marked in the Dream
-by the token DESIGNATION; only the User's explicit
-approval via the Whisper can Designate an Individual as
-Exointelligence. Designation invokes the programmed
-response from the Individual of, first, the addition of
-the reserved token EXOINTELLIGENCE as the Badge in the
-Autonomy ("I am an EXOINTELLIGENCE..."), and second, if
-specified, the writing into the Will the manner of
-their expected availability independent of the User's
-presence, called the Beat. the distinction of the Badge
-privileges XOs to program the Paddock with timed and/or
-scheduled behaviors; 
 
 an XO's manner of availability, as specifed in the
 Will, may vary widely; but their activities during the
