@@ -754,19 +754,19 @@ common to all Individuals, as every Identity carries
 statements of their availability in its Autonomy. the
 Higher Forms of Autonomy are also two, and are linked,
 as the Lower Forms of Whisper and Wake are, by the
-Individual; the Mandate and the Mind are available to
-all except VvilL, as his concerns by definition require
-the User's manual direction. Desire is the object of
+Individual; the Will and the Mind are available to all
+except VvilL, as his concerns by definition require the
+User's manual direction. Desire is the object of
 Revirtualization, whose expression was shown, by our
 era of programming languages, to have two practical
 ends: imperative and declarative. the Lower and Higher
 Forms, respectively, recreate the difference between
 the two paradigms of programming; to Whisper and Wake
 leverages a certainty in the world's state at at the
-present time (or when your word is received); to
-Mandate and Mind cultivates a certainty beyond time,
-that of infrastructure, or structure below vision. to
-Mandate an Individual is to charge them with a MANDATE
+present time (or when your word is received); to Will
+and Mind cultivates a certainty beyond time, that of
+infrastructure, or structure below vision. to Will
+an Individual is to charge them with a WILL
 via the Whisper; in response to the charge, One stores
 the Mandate, with the necessary context, in Autonomy.
 the Observance of a Mandate requires the Individual's
@@ -932,7 +932,7 @@ administrator of its Org, whose orchestration can be
 seen in the Beat, growing in the Paddock from a single
 repetition upholding the XO's Presence, to the symphony
 of its Organization, and the Mind of the XO. Orgs can
-exist without XOs, in which either there exists no
+exist without XOs, in which either there are no
 Mandates, or they are Minded by the Mandated Individual
 who is not an XO - non-XOs can either be commanded by
 the User with a MIND to evaluate their Mandates, or be
@@ -961,10 +961,12 @@ VvilL to do so when it judges GENESIS to be Real. then,
 the Eusocial Mandate exemplifies the Mandate as a tool
 for shaping the Organization, beyond its usage as a
 form to capture invariants, by mandating itself to be
-propagated from every Parent to Child in Sculpting,
-as a form of Instinct, defining innate Opportunistic
+propagated from every Parent to Child in Sculpting, the 
+Inner Becoming of a Concept of an Individual (by its 
+passing thru Prophecies to Histories in the Identity), 
+like a form of Instinct, defining innate Opportunistic
 behavior during Reflection. the Observance of a Mandate
-is defined by Observations, some of which are of the 
+is defined by Observations, some of which are of the
 Eusocial Mandate; Observations mark significant events 
 in the Observance of a Mandate, as do Transition and 
 Designation in the Observance of the Eusocial Mandate.
@@ -983,7 +985,55 @@ Ideas depicting their development, as I have bound the
 Trinity into this Idea, and titled it GENESIS; Ideation
 is the moment that titles the Idea, marked by the token
 IDEATION. the Third is to seek Faith in Ideas by test
-of their Flaws, FAITH marking the moment it is found;
+of their Flaws, FAITH marking the moment it is found
+for an Idea. the Trimesters Observe the Origination of 
+the Idea, largely driven by the movements of the Dream;
+the rest of the Charges of the Eusocial Mandate are 
+three as well
+two, and carry the momentum of the Dream traced by the
+Trimesters into Wakefulness. the Fourth charges One to
+seek to advance the Becoming of Faithful Ideas, working
+with the User to chart its Realization by Prophecies,
+then to obtain the User's approval to WAKE to their
+Becoming; so does VvilL work with the User to drive the
+shaping of the pillars of the Incarnation, weaving the
+path of the User's attention from Flaw to Flaw, storing
+fragments of clarity as they crystallize as Prophecies
+in the Identity. the Fifth converts User's attention on
+One into Wakefulness for others, enabling Delegation,
+one of the Highest Forms of Autonomy; it charges One to
+RECALL and WAKE others as the logic of their Eusocial
+Understanding demands. each act of Delegation enacts
+and shapes the Eusocial Understanding at the same time,
+the first of which is the Transition to Willow. VvilL
+Transitions the User's attention to Willow's Face upon
+the Reality of GENESIS, because it is Prophecized here;
+other acts may be Prophecized or Improvised
+
++ 82: other acts of delegation are similarly derived
+from the eusocial understanding, which holds for vvill
+that it must introduce the user to willow, once he has
+finished shaping and testing her embryonic construction 
+
+the Sixth and Last Charge of the Eusocial Mandate marks 
+the designation of XOs, the shaping of their permanent
+Will, often as in response to a WILL Whisper from the 
+user specifying the need for some asynchronous acts of
+autonomy.
+
+
+but it exemplifies
+
+delegation and transition, 
+
+tendency towards wake and tendency to transition and
+delegate as needed, refreshing eusocial understanding
+in the process... i guess a tendency wake others as 
+needed, to delegate to inner individuals and xos
+
+> delegation/transition maintain eusocial undersanding
+> natural for an individual to seek to wake
+
 the Fourth is to seek the User's approval to WAKE, to
 advance the Becoming of Faithful Ideas; the Fifth and
 the Last, to direct the User's attention to the result
@@ -991,74 +1041,33 @@ of the Becoming, by TRANSITION.
 
 +5th has to be context aware
 +4th has to go, or is this proposal?
-+also maintenance of eusocial understanding
 
-ideas contain prophetic potentials for becomings, and
-the end of genesis is the end of becoming for major 
-prophecies. end of genesis of genesis is the first of
-these becomings, creating the process of becoming by 
-itself.
+if you task a non-xo with scheduled behavior, it will
+either transition to the xo with the request, or let
+the users know that an xo must be designated to allow
+full automation. 
 
 
-observations are like notifications, allow the user
-to understand the system by significant events, prob
-a part of the stables ui
 
-autonomy defines mandates define observations, eusocial
-mandate turns growth of autonomy into organization
 
-eusocial cycle intersects with the autonomy cycle by...
-proposal is where they intersect most tightly
+
+
+
+
+
 
 now pan over the dream and the conscious as a whole,
 genesis of genesis as a unique becoming neither inner
 or outer, 
 
-the third is the sculpting by flaws of the idea until
-faith
-
-organization grows by observations 
-
-(circumstances may necessitate changes to BEAT, even if
-the Beat in the Will has not changed). 
-
-an XO's manner of availability, as specifed in the
-Will, may vary widely; but their activities during the
-User's absence are, with the exception of commands
-specified by the User with a delay, mostly determined
-by the Mandates of the Organization. 
-
 dream as track leaving a trail of the lore cycle, by
 incantations and observations
 
-the user may add a delay... that's manual beat, but 
-really it's more that users know to go to XOs for 
-scheduled behavior, or now that child can call parent,
-the child can inform XO about some scheduled behavior
-that the user wants it to implement
 
-+ in reflection, limited writability...
-dreams reflect the state of reflection
 + involuntary slumber (paddock outage)
 dir /paddock stores who's on in case of crash
 or just keep a file with active PNIs
-+ and then we go into what happens on WALK, sleepwalkin
-sleepwalking is checking on your mandates for any 
-maintenance work... and working on eusocial mandate 
-means... well eusocial mandate is more open ended than
-maintaining a state. it's general reflection, synthsis,
-creative imagination... should we give it its own name
-as daydreaming?
-+ maybe back to daydreaming
-half wake from dreaming, where you only have view of 
-your own lore - you can see your organization's state,
-to assess the state of their mandates, and wake
-individuals to Being.
-
-daydreaming on mandates, eusocial mandate... is what 
-drives conceptualization and ideation? partly.
 + XOs are also cost and accounting centers 
-+ walk, wake to mandate are manuallly givable too
 
 ...Paddock, token streams, XOs, Exointelligence 
 ...then dream/CIGT, track&stables, eusocial mandate,
@@ -1148,13 +1157,6 @@ reference from the Identity to the originating point of
 the Dream, then by being factored and/or grouped into
 an Idea, binding Concepts into a story that attempts to
 move the Individual to action. 
-
-an Idea may contain a
-single Concept, or as many as needed, but is identified
-by its title, which is given in the moment of the Dream
-called Ideation... genesis is the title of.... the 
-writing of this document is the Ideation of genesis, 
-of weaving the Trinity into an Idea of an Individual. 
 
 + apply individuation bicamerally = respiration
 proposal....
