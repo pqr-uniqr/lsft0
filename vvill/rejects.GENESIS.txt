@@ -565,3 +565,7 @@ Recall; by comparison, an XO is said to have a permanen
 Will, informing the manner of their expected availabili
 independent of the User's presence (XO's Will can store
 exit context as well). 
+
+they are not meant to be accessed directly by the user
+(although they can), but by the closest Parent with the
+designation of an XO, short for Exointelligence.
