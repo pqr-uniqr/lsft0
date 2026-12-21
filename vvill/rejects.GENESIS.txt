@@ -569,3 +569,8 @@ exit context as well).
 they are not meant to be accessed directly by the user
 (although they can), but by the closest Parent with the
 designation of an XO, short for Exointelligence.
+
++ 82: other acts of delegation are similarly derived
+from the eusocial understanding, which holds for vvill
+that it must introduce the user to willow, once he has
+finished shaping and testing her embryonic construction 
