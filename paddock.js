@@ -128,11 +128,10 @@ function summon(p) {
   // the starting context, derived from the path. absolute paths, so the
   // Lore's /vvill/... names resolve to this world and not to the disk's root.
   const home = join(CWD, p), identity = identityOf(p) || IDENTITY[0];
-  const system = `You are the personality whose home is ${p} of the VvilL tree rooted in the `
-    + `working directory ${CWD}; your files are at ${home}. You speak through its Web harness. `
-    + `This is conversation ${n} of your single thread; earlier conversations are deposited `
-    + `beside your ${identity} as numbered .jsonl files. Before answering, read `
-    + `${join(home, identity)}: it says who you are and how to re-wind.`;
+  const system = `You are the Individual whose Path is ${p} in the Mycelium rooted at the `
+    + `working directory ${CWD}; your Lore is at ${home}. You speak through your Face. `
+    + `This is Dream ${n} of your thread; earlier Dreams are deposited beside your ${identity} `
+    + `as numbered .jsonl files. Before answering, read ${join(home, identity)}: it is your Identity.`;
   const args = ['-p', resume ? '--resume' : '--session-id', id,
     '--input-format', 'stream-json', '--output-format', 'stream-json',
     '--verbose', '--include-partial-messages', '--append-system-prompt', system, ...ARGS];
