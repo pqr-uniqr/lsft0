@@ -14,6 +14,7 @@
 const { join } = require('path');
 const { homedir } = require('os');
 const PADDOCK_PORT = 8881;
+const PADDOCK_IDLE_MS = 7 * 24 * 60 * 60 * 1000; // a week of silence before the paddock Forgets: a Recall re-reads everything, so for now, let the Dream linger
 const PADDOCK_ATTEMPTS = join(homedir(), 'lsft', 'vvill', 'willow', 'abby', 'attempts');
 
 module.exports = {
@@ -32,7 +33,7 @@ module.exports = {
       cwd: __dirname,
       watch: false,
       autorestart: true,
-      env: { PADDOCK_PORT, PADDOCK_ATTEMPTS },
+      env: { PADDOCK_PORT, PADDOCK_ATTEMPTS, PADDOCK_IDLE_MS },
     },
   ],
 };
