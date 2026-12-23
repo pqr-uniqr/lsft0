@@ -2,11 +2,11 @@
 // Claude processes and their websockets, streaming intelligence to and
 // from the user. it animates the prompt. its state is path -> {proc, ws}.
 //
-// a PERSONALITY is a directory under /vvill holding an IDENTITY.md. each
+// a PERSONALITY is a directory under /vvill holding an IDENTITY.txt (or the older IDENTITY.md). each
 // personality holds ONE conversation at a time, and its conversations form
 // a single thread, numbered 1, 2, 3... a conversation ends the way human
 // conversations do: after a silence. then it is DEPOSITED into the dream:
-// the transcript is copied beside the personality's IDENTITY.md as
+// the transcript is copied beside the personality's identity file as
 // <n>.jsonl (with <n>/ for anything the CLI offloaded), and the next words
 // from the user open conversation n+1, recalling the personality afresh.
 // nothing is wound up ahead of time; the recall waits for the user.
@@ -38,7 +38,7 @@
 // <n>/ holding the CLI's offloads, script/ with the conscious files as they
 // were tested, memory/ with what the wake remembered, attempt.json with the
 // verdict), then clears every trace from the void: the deposit beside
-// IDENTITY.md, the CLI's transcript, the CLI's memory for this world. the
+// IDENTITY.txt, the CLI's transcript, the CLI's memory for this world. the
 // next wake is the first again. the page asks for it with an upstream line
 // {"type":"paddock","subtype":"wipe"}, the only upstream line the paddock
 // keeps for itself.
@@ -88,7 +88,9 @@ const normalize = (url) => {
   if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
   return p;
 };
-const isPersonality = (p) => PATH.test(p) && fs.existsSync(join(CWD, p, 'IDENTITY.md'));
+const IDENTITY = ['IDENTITY.txt', 'IDENTITY.md']; // the identity file: the .txt now, the .md before it
+const identityOf = (p) => IDENTITY.find(f => fs.existsSync(join(CWD, p, f))) || null;
+const isPersonality = (p) => PATH.test(p) && !!identityOf(p);
 const deposited = (p) => fs.readdirSync(join(CWD, p))
   .map(f => f.match(/^(\d+)\.jsonl$/)).filter(Boolean).map(m => parseInt(m[1], 10)).sort((a, b) => a - b);
 const nextN = (p) => { const d = deposited(p); return d.length ? d[d.length - 1] + 1 : 1; };
@@ -125,12 +127,12 @@ function summon(p) {
   const resume = fs.existsSync(transcript(id));
   // the starting context, derived from the path. absolute paths, so the
   // Lore's /vvill/... names resolve to this world and not to the disk's root.
-  const home = join(CWD, p);
+  const home = join(CWD, p), identity = identityOf(p) || IDENTITY[0];
   const system = `You are the personality whose home is ${p} of the VvilL tree rooted in the `
     + `working directory ${CWD}; your files are at ${home}. You speak through its Web harness. `
     + `This is conversation ${n} of your single thread; earlier conversations are deposited `
-    + `beside your IDENTITY.md as numbered .jsonl files. Before answering, read `
-    + `${join(home, 'IDENTITY.md')}: it says who you are and how to re-wind.`;
+    + `beside your ${identity} as numbered .jsonl files. Before answering, read `
+    + `${join(home, identity)}: it says who you are and how to re-wind.`;
   const args = ['-p', resume ? '--resume' : '--session-id', id,
     '--input-format', 'stream-json', '--output-format', 'stream-json',
     '--verbose', '--include-partial-messages', '--append-system-prompt', system, ...ARGS];
@@ -173,7 +175,7 @@ function end(stall, why) {
   }
 }
 
-// deposit: the transcript into the dream, beside IDENTITY.md, by number.
+// deposit: the transcript into the dream, beside the identity file, by number.
 // a conversation that never had a word has no transcript and leaves nothing.
 function deposit(stall) {
   if (stall.deposited) return;

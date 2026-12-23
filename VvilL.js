@@ -352,8 +352,9 @@ const convo = (cpath, n, turns, head = '') => `<section class="convo">
 ${turns.map(turnHtml).join('\n')}
 </section>`;
 
-// 🗄️ a directory. a personality's (IDENTITY.md present) is the double split
-// pane; any other is a listing.
+// 🗄️ a directory. a personality's (an IDENTITY.txt present, or the older
+// IDENTITY.md) is the double split pane; any other is a listing.
+const IDENTITY = /^IDENTITY\.(txt|md)$/;
 // the garden: the stables' icons, in their order. an icon opens the frame
 // of its id, when the page has made one
 const GARDEN = [
@@ -408,7 +409,7 @@ async function root(xface, petri) {
   if (cpath.split('/').filter(Boolean).length > 1) rows.unshift(`<div><a href="${dirname(cpath)}">../</a></div>`);
   const listing = `<div class="vvill-ls">${rows.join('\n')}</div>`;
   const title = cpath.split('/').pop();
-  if (!files.some(f => f.name === 'IDENTITY.md')) return frame(crumb(cpath) + listing, { title });
+  if (!files.some(f => IDENTITY.test(f.name))) return frame(crumb(cpath) + listing, { title });
 
   let past = '';
   for (const n of nums.slice(-RECENT)) past += convo(cpath, n, turnsOf(await petri.zone.rd8(join(cpath, n + '.jsonl'))));
